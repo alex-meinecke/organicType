@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Type - Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%237cb083' d='M50 5c-5 15-20 25-35 30 10 5 20 15 25 35 5-20 15-30 25-35-15-5-30-15-35-30-5 5-5 15 0 20 5-10 15-15 25-15 5 0 10 2 15 5-5-10-5-20 0-25 0 0-5-5-10-5-10 0-15 10-10 20z'/></svg>">
+  <style>
+    :root {
+      --color-cream: #faf8f5;
+      --color-sage: #7cb083;
+      --color-sage-light: #a8d4b0;
+      --color-sage-dark: #5a9063;
+      --color-terracotta: #c4836a;
+      --color-terracotta-light: #e4a88f;
+      --color-moss: #3d5a45;
+      --color-bark: #6b5344;
+      --color-text: #3d3d3d;
+      --color-text-light: #7a7a7a;
+      --color-correct: #7cb083;
+      --color-incorrect: #e07b6a;
+      --color-pending: #d4d0c8;
+      --color-white: #ffffff;
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+      
+      --shadow-soft: 0 4px 20px rgba(61, 90, 69, 0.1);
+      --shadow-medium: 0 8px 30px rgba(61, 90, 69, 0.15);
+      
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-cream);
+      color: var(--color-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Blobs */
+    .background {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .blob-1 {
+      width: 600px;
+      height: 600px;
+      background: var(--color-sage-light);
+      top: -200px;
+      right: -100px;
+      opacity: 0.5;
+      animation: float1 20s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      width: 500px;
+      height: 500px;
+      background: var(--color-terracotta-light);
+      bottom: -150px;
+      left: -100px;
+      opacity: 0.4;
+      animation: float2 25s ease-in-out infinite;
+    }
+
+    .blob-3 {
+      width: 400px;
+      height: 400px;
+      background: var(--color-sage);
+      bottom: 20%;
+      right: 10%;
+      opacity: 0.2;
+      animation: float1 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-20px, 20px); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.05) translate(20px, -20px); }
+    }
+
+    /* Layout */
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .leaf-icon {
+      width: 48px;
+      height: 48px;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    .logo h1 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--color-moss);
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--color-text-light);
+      margin-top: 0.5rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem 1.5rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Time Selector */
+    .time-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .time-label {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      font-weight: 600;
+    }
+
+    .time-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .time-btn {
+      position: relative;
+      padding: 0.6rem 1.2rem;
+      border: 2px solid var(--color-sage-light);
+      background: transparent;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-moss);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .time-btn:hover:not(:disabled) {
+      border-color: var(--color-sage);
+      transform: scale(1.05);
+    }
+
+    .time-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .time-btn.active {
+      background: var(--color-sage);
+      color: white;
+      border-color: var(--color-sage);
+    }
+
+    /* Stats */
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      min-width: 140px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .stat-wpm::before {
+      background: linear-gradient(90deg, var(--color-sage), var(--color-sage-light));
+    }
+
+    .stat-accuracy::before {
+      background: linear-gradient(90deg, var(--color-terracotta), var(--color-terracotta-light));
+    }
+
+    .stat-timer::before {
+      background: linear-gradient(90deg, var(--color-moss), var(--color-sage));
+    }
+
+    .stat-icon {
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-wpm .stat-icon svg { color: var(--color-sage); }
+    .stat-accuracy .stat-icon svg { color: var(--color-terracotta); }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--color-moss);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timer-ring {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 0.5rem;
+    }
+
+    .timer-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-bg {
+      fill: none;
+      stroke: var(--color-pending);
+      stroke-width: 3;
+    }
+
+    .timer-progress {
+      fill: none;
+      stroke: var(--color-sage);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dasharray 0.3s ease;
+    }
+
+    .timer-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-moss);
+    }
+
+    /* Typing Area */
+    .typing-container {
+      outline: none;
+    }
+
+    .typing-container:focus .typing-area {
+      box-shadow: var(--shadow-medium), 0 0 0 3px var(--color-sage-light);
+    }
+
+    .typing-area {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-medium);
+      position: relative;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .text-display {
+      font-size: 1.35rem;
+      line-height: 2;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    .char {
+      position: relative;
+      transition: color 0.1s;
+    }
+
+    .char.pending {
+      color: var(--color-pending);
+    }
+
+    .char.current {
+      color: var(--color-moss);
+      font-weight: 600;
+    }
+
+    .char.correct {
+      color: var(--color-correct);
+    }
+
+    .char.incorrect {
+      color: var(--color-incorrect);
+      text-decoration: underline;
+      text-decoration-color: var(--color-incorrect);
+    }
+
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--color-sage);
+      border-radius: 2px;
+      animation: blink 1s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .source-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-pending);
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+    }
+
+    .source-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-sage);
+    }
+
+    .reset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.5rem auto 0;
+      padding: 0.8rem 1.8rem;
+      background: var(--color-sage);
+      color: white;
+      border: none;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(124, 176, 131, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(124, 176, 131, 0.5);
+    }
+
+    .reset-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Results Modal */
+    .results-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .results-card {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      text-align: center;
+      box-shadow: var(--shadow-medium);
+      max-width: 420px;
+      width: 100%;
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .result-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--color-sage-light), var(--color-sage));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(124, 176, 131, 0.3);
+      animation: popIn 0.4s ease 0.2s both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .result-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--color-moss);
+      margin-bottom: 2rem;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-stat-value {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--color-moss);
+      line-height: 1;
+    }
+
+    .result-stat-label {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .personal-best {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(196, 131, 106, 0.1);
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      color: var(--color-terracotta);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .trophy-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .result-tip {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      margin-top: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-pending);
+    }
+
+    .result-tip kbd {
+      display: inline-block;
+      padding: 0.15rem 0.4rem;
+      background: var(--color-cream);
+      border: 1px solid var(--color-pending);
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .footer p {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .logo h1 { font-size: 2rem; }
+      .stats-container { gap: 1rem; }
+      .stat-card { min-width: 100px; padding: 1rem 1.25rem; }
+      .stat-value { font-size: 2rem; }
+      .text-display { font-size: 1.15rem; }
+      .typing-area { padding: 1.5rem; }
+      .result-stats { gap: 2rem; }
+      .results-card { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" class="leaf-icon">
+          <path fill="#7cb083" d="M50 5c-5 15-20 25-35 30 10 5 20 15 25 35 5-20 15-30 25-35-15-5-30-15-35-30-5 5-5 15 0 20 5-10 15-15 25-15 5 0 10 2 15 5-5-10-5-20 0-25 0 0-5-5-10-5-10 0-15 10-10 20z"/>
+        </svg>
+        <h1>Organic Type</h1>
+      </div>
+      <p class="tagline">Find your rhythm with nature's pace</p>
+    </header>
+
+    <main class="main-content">
+      <div class="time-selector">
+        <span class="time-label">Duration</span>
+        <div class="time-buttons">
+          <button class="time-btn" data-duration="30">30s</button>
+          <button class="time-btn active" data-duration="60">60s</button>
+          <button class="time-btn" data-duration="120">120s</button>
+        </div>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card stat-wpm">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 1.65-.5 3.19-1.37 4.46l1.45 1.45C21.32 16.42 22 14.18 22 12c0-5.18-3.95-9.45-9-9.95zM12 4C7.03 4 3 8.03 3 13s4.03 9 9 9c1.65 0 3.18-.46 4.49-1.25l-1.45-1.45C13.69 20.03 12.88 20 12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7v4l5-5-5-5v4z"/></svg>
+          </div>
+          <div class="stat-value" id="wpm-value">0</div>
+          <div class="stat-label">WPM</div>
+        </div>
+
+        <div class="stat-card stat-accuracy">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="stat-value" id="accuracy-value">100%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+
+        <div class="stat-card stat-timer">
+          <div class="timer-ring">
+            <svg viewBox="0 0 36 36">
+              <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="timer-progress" id="timer-progress" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <div class="timer-value" id="timer-value">1:00</div>
+          </div>
+          <div class="stat-label">Time</div>
+        </div>
+      </div>
+
+      <div class="typing-container" tabindex="0" id="typing-container">
+        <div class="typing-area">
+          <div class="text-display" id="text-display"></div>
+          <div class="source-tag">
+            <svg class="source-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <span id="source-text">Click here to start typing</span>
+          </div>
+        </div>
+        <button class="reset-btn" id="reset-btn" style="display: none;">
+          <svg class="reset-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Try Again
+        </button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Grow your skills, one keystroke at a time</p>
+    </footer>
+  </div>
+
+  <div class="results-overlay" id="results-overlay" style="display: none;">
+    <div class="results-card">
+      <div class="result-icon" id="result-icon"></div>
+      <h2 class="result-title" id="result-title">Great Typing!</h2>
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-value" id="result-wpm">0</div>
+          <div class="result-stat-label">Words per Minute</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value" id="result-accuracy">0%</div>
+          <div class="result-stat-label">Accuracy</div>
+        </div>
+      </div>
+      <div class="personal-best" id="personal-best" style="display: none;">
+        <svg class="trophy-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <span id="best-text">Personal Best: 0 WPM</span>
+      </div>
+      <div class="result-tip">
+        Press <kbd>Tab</kbd> + <kbd>Enter</kbd> or click Reset to try again
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sampleTexts = [
+      { text: "The forest breathed with ancient rhythms. Sunlight filtered through the canopy, painting golden patterns on the mossy floor. Each step on the fallen leaves whispered secrets of seasons past.", source: "Nature Writing" },
+      { text: "Somewhere between the mountains and the sea, there existed a garden where flowers bloomed in colors that had no names. Those who wandered in found peace they never knew they sought.", source: "Folk Tale" },
+      { text: "The river knew the way to the ocean. It wound through valleys and meadows, sometimes rushing, sometimes still, always moving forward with patient determination.", source: "Environmental Prose" },
+      { text: "Morning dew gathered on spider webs like scattered diamonds. The garden awakened slowly, each petal unfurling to greet the warming sun with quiet gratitude.", source: "Morning Meditation" },
+      { text: "Trees communicate through their roots, sharing nutrients and warnings across the forest floor. What appears as stillness is actually a complex web of living connection.", source: "Science Note" },
+      { text: "The old oak had witnessed a hundred seasons turn. Its bark held rings of memory, each one a story of wind and rain and countless birds finding shelter in its branches.", source: "Lore" }
+    ];
+
+    let currentTextIndex = 0;
+    let duration = 60;
+    let status = 'idle';
+    let timeLeft = duration;
+    let currentIndex = 0;
+    let correctChars = 0;
+    let incorrectChars = 0;
+    let incorrectIndices = [];
+    let startTime = null;
+    let timerInterval = null;
+    let history = [];
+
+    const textDisplay = document.getElementById('text-display');
+    const sourceText = document.getElementById('source-text');
+    const typingContainer = document.getElementById('typing-container');
+    const resetBtn = document.getElementById('reset-btn');
+    const resultsOverlay = document.getElementById('results-overlay');
+    const wpmValue = document.getElementById('wpm-value');
+    const accuracyValue = document.getElementById('accuracy-value');
+    const timerValue = document.getElementById('timer-value');
+    const timerProgress = document.getElementById('timer-progress');
+    const timeButtons = document.querySelectorAll('.time-btn');
+
+    function getCurrentText() {
+      return sampleTexts[currentTextIndex].text;
+    }
+
+    function renderText() {
+      const text = getCurrentText();
+      let html = '';
+      for (let i = 0; i < text.length; i++) {
+        let charClass = 'pending';
+        if (i < currentIndex) {
+          charClass = incorrectIndices.includes(i) ? 'incorrect' : 'correct';
+        } else if (i === currentIndex) {
+          charClass = 'current';
+        }
+        
+        let cursor = '';
+        if (i === currentIndex) {
+          cursor = '<span class="cursor"></span>';
+        }
+        
+        html += `<span class="char ${charClass}">${text[i]}${cursor}</span>`;
+      }
+      textDisplay.innerHTML = html;
+      sourceText.textContent = `Source: ${sampleTexts[currentTextIndex].source}`;
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimer() {
+      timerValue.textContent = formatTime(timeLeft);
+      const progress = ((duration - timeLeft) / duration) * 100;
+      timerProgress.style.strokeDasharray = `${progress}, 100`;
+    }
+
+    function updateStats() {
+      const elapsed = (Date.now() - startTime) / 1000 / 60;
+      const wpm = elapsed > 0 ? Math.round((correctChars / 5) / elapsed) : 0;
+      const accuracy = correctChars + incorrectChars > 0 
+        ? Math.round((correctChars / (correctChars + incorrectChars)) * 100) 
+        : 100;
+      
+      wpmValue.textContent = wpm;
+      accuracyValue.textContent = `${accuracy}%`;
+    }
+
+    function startTimer() {
+      startTime = Date.now();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        
+        if (timeLeft <= 0) {
+          finishTest();
+        }
+      }, 1000);
+    }
+
+    function finishTest() {
+      status = 'finished';
+      clearInterval(timerInterval);
+      
+      const elapsed = (Date.now() - startTime) / 1000 / 60;
+      const wpm = Math.round((correctChars / 5) / elapsed);
+      const accuracy = Math.round((correctChars / (correctChars + incorrectChars)) * 100);
+      
+      history.push({ wpm, accuracy });
+      showResults(wpm, accuracy);
+    }
+
+    function getMessage(wpm) {
+      if (wpm >= 80) return { text: "Incredible Speed!", icon: 'lightning' };
+      if (wpm >= 60) return { text: "Great Typing!", icon: 'leaf' };
+      if (wpm >= 40) return { text: "Nice Progress!", icon: 'seedling' };
+      return { text: "Keep Practicing!", icon: 'sprout' };
+    }
+
+    function showResults(wpm, accuracy) {
+      const message = getMessage(wpm);
+      const icons = {
+        lightning: '<svg viewBox="0 0 24 24"><path fill="var(--color-sage)" d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>',
+        leaf: '<svg viewBox="0 0 24 24"><path fill="var(--color-sage)" d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>',
+        seedling: '<svg viewBox="0 0 24 24"><path fill="var(--color-sage)" d="M12 22c4.97 0 9-2.69 9-6V8c0-3.31-4.03-6-9-6S3 4.69 3 8v8c0 3.31 4.03 6 9 6zM12 4c3.86 0 7 1.79 7 4s-3.14 4-7 4-7-1.79-7-4 3.14-4 7-4z"/></svg>',
+        sprout: '<svg viewBox="0 0 24 24"><path fill="var(--color-sage)" d="M12 20c-4.41 0-8-2.69-8-6 0-2.21 1.79-4 4-4 1.1 0 2.12.44 2.88 1.12C11.5 9.56 12.5 8 12.5 8s1-1.56 1.62-3.12c.76-.68 1.78-1.12 2.88-1.12 2.21 0 4 1.79 4 4 0 3.31-3.58 6-8 6z"/></svg>'
+      };
+
+      document.getElementById('result-icon').innerHTML = icons[message.icon];
+      document.getElementById('result-title').textContent = message.text;
+      document.getElementById('result-wpm').textContent = wpm;
+      document.getElementById('result-accuracy').textContent = `${accuracy}%`;
+
+      const personalBest = Math.max(...history.map(h => h.wpm));
+      const personalBestEl = document.getElementById('personal-best');
+      if (personalBest > wpm) {
+        personalBestEl.style.display = 'inline-flex';
+        document.getElementById('best-text').textContent = `Personal Best: ${personalBest} WPM`;
+      } else {
+        personalBestEl.style.display = 'inline-flex';
+        document.getElementById('best-text').textContent = 'New Personal Best!';
+      }
+
+      resetBtn.style.display = 'flex';
+      resultsOverlay.style.display = 'flex';
+    }
+
+    function reset() {
+      status = 'idle';
+      timeLeft = duration;
+      currentIndex = 0;
+      correctChars = 0;
+      incorrectChars = 0;
+      incorrectIndices = [];
+      startTime = null;
+      clearInterval(timerInterval);
+      
+      wpmValue.textContent = '0';
+      accuracyValue.textContent = '100%';
+      updateTimer();
+      
+      resetBtn.style.display = 'none';
+      resultsOverlay.style.display = 'none';
+      
+      currentTextIndex = (currentTextIndex + 1) % sampleTexts.length;
+      renderText();
+      typingContainer.focus();
+    }
+
+    function handleKeyPress(key) {
+      if (status === 'finished') return;
+      
+      if (status === 'idle') {
+        status = 'running';
+        startTimer();
+      }
+
+      const expectedChar = getCurrentText()[currentIndex];
+      
+      if (key === expectedChar) {
+        correctChars++;
+      } else if (key.length === 1) {
+        incorrectChars++;
+        incorrectIndices.push(currentIndex);
+      } else {
+        return;
+      }
+      
+      currentIndex++;
+      renderText();
+      updateStats();
+
+      if (currentIndex >= getCurrentText().length) {
+        finishTest();
+      }
+    }
+
+    // Event Listeners
+    typingContainer.addEventListener('click', () => {
+      typingContainer.focus();
+    });
+
+    typingContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Backspace' || e.key === 'Delete') return;
+      if (e.key === 'Shift' || e.key === 'CapsLock') return;
+      if (e.key.length > 1) return;
+      
+      e.preventDefault();
+      handleKeyPress(e.key);
+    });
+
+    timeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (status === 'running') return;
+        
+        timeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        duration = parseInt(btn.dataset.duration);
+        timeLeft = duration;
+        updateTimer();
+      });
+    });
+
+    resetBtn.addEventListener('click', reset);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && status === 'finished' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        reset();
+      }
+    });
+
+    // Initialize
+    renderText();
+    updateTimer();
+    typingContainer.focus();
+  </script>
+</body>
+</html>
